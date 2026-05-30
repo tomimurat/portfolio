@@ -1,0 +1,103 @@
+---
+// Stack en cinta animada (marquee). Editá las dos filas a gusto.
+const rowA = ["Python", "Java", "JavaScript", "TypeScript", "SQL", "React", "Next.js", "Astro"];
+const rowB = ["HTML5", "CSS", "Tailwind", "Flutter", "Node.js", "Prisma", "PostgreSQL", "Docker", "Vercel", "n8n", "Git", "Neon"];
+---
+ 
+<section id="stack" class="stack">
+  <div class="stack-head">
+    <span class="eyebrow">// Stack</span>
+    <h2 class="title">
+      <span data-lang-es>Tecnologías</span>
+      <span data-lang-en>Tech stack</span>
+    </h2>
+  </div>
+ 
+  <!-- Fila 1: se mueve hacia la izquierda -->
+  <div class="marquee">
+    <div class="track track-left">
+      {[...rowA, ...rowA].map((t) => <span class="item">{t}</span>)}
+    </div>
+  </div>
+ 
+  <!-- Fila 2: se mueve hacia la derecha -->
+  <div class="marquee">
+    <div class="track track-right">
+      {[...rowB, ...rowB].map((t) => <span class="item">{t}</span>)}
+    </div>
+  </div>
+</section>
+ 
+<style>
+  .stack {
+    max-width: 1140px;
+    margin: 0 auto;
+    scroll-margin-top: 6rem;
+  }
+  .stack-head { text-align: center; margin-bottom: 40px; }
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--color-secondary);
+  }
+  .title {
+    font-family: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(30px, 5vw, 46px);
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+    margin-top: 12px;
+  }
+ 
+  .marquee {
+    overflow: hidden;
+    width: 100%;
+    padding: 14px 0;
+    /* desvanece los bordes para que entren/salgan suave */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+  .marquee + .marquee { border-top: 1px solid var(--color-border); }
+ 
+  .track {
+    display: flex;
+    gap: 56px;
+    width: max-content;
+    white-space: nowrap;
+  }
+  .track-left { animation: scroll-left 32s linear infinite; }
+  .track-right { animation: scroll-right 32s linear infinite; }
+ 
+  .item {
+    display: inline-flex;
+    align-items: center;
+    gap: 56px;
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 16px;
+    color: var(--color-text-offset);
+    transition: color 0.2s;
+  }
+  .item::after {
+    content: "✦";
+    color: var(--color-primary);
+    font-size: 13px;
+  }
+  /* al pasar el mouse sobre la cinta, se frena y se ilumina */
+  .marquee:hover .track { animation-play-state: paused; }
+  .item:hover { color: var(--color-text); }
+ 
+  @keyframes scroll-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes scroll-right {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+ 
+  @media (prefers-reduced-motion: reduce) {
+    .track-left, .track-right { animation: none; }
+    .track { flex-wrap: wrap; justify-content: center; }
+  }
+</style>

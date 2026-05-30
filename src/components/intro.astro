@@ -1,30 +1,66 @@
 ---
-import { Icon } from "astro-icon/components";
 import ContentSection from "~/components/content-section.astro";
 ---
-
-<ContentSection title="Student Engineer" id="intro">
-  <Icon slot="eyebrow" name="logomark" class="size-32" />
+ 
+<ContentSection id="intro">
+  <span slot="eyebrow" class="eyebrow">
+    // <span data-lang-es>Sobre mí</span><span data-lang-en>About me</span>
+  </span>
+ 
+  <span slot="title">
+    <span data-lang-es>Estudiante de ingeniería &amp; desarrollador</span>
+    <span data-lang-en>Engineering student &amp; developer</span>
+  </span>
+ 
   <Fragment slot="lead">
-    Data Analyst & Software 
-    <span class="text-primary">Developer</span> | Web & Mobile
-    <span class="text-primary">Solutions</span> | Process
-    performance meets <span class="text-primary">Automation</span> Specialist.
+    <span data-lang-es>
+      Analista de datos y desarrollador full-stack. Construyo soluciones web y
+      mobile, y automatizo procesos para que los negocios trabajen mejor.
+    </span>
+    <span data-lang-en>
+      Data analyst and full-stack developer. I build web and mobile solutions
+      and automate processes so businesses run better.
+    </span>
   </Fragment>
-  <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+ 
+  <div class="grid w-full max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
+    <!-- 👇 cambiá estos links por los tuyos -->
     <a
-      href="https://docs.astro.build/"
-      class="flex items-center justify-center gap-3 border-2 border-current px-6 py-4"
+      href="www.linkedin.com/in/murat-tomas"
+      target="_blank"
+      rel="noopener"
+      class="cta"
     >
-      <Icon name="mdi:linkedin" class="size-8" />
-      <span>LINKEDIN</span>
+      LinkedIn
     </a>
-    <a
-      href="https://astro.new/"
-      class="flex items-center justify-center gap-3 border-2 border-current px-6 py-4"
-    >
-      <Icon name="mdi:message" class="size-8" />
-      <span>CONTACT ME</span>
+    <a href="#contacto" class="cta">
+      <span data-lang-es>Contacto</span><span data-lang-en>Contact</span>
     </a>
   </div>
 </ContentSection>
+ 
+<style>
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--color-secondary);
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid var(--color-border);
+    padding: 14px 18px;
+    border-radius: 12px;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .cta:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    color: var(--color-text);
+  }
+</style>

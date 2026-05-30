@@ -1,49 +1,90 @@
 ---
 import { Icon } from "astro-icon/components";
-import HeroImage from "~/components/hero-image.astro";
-import type { FooterLink } from "~/types";
-
-const links: Array<FooterLink> = [
-  {
-    url: "https://astro.build/",
-    description: "Astro's official website",
-    icon: "mdi:home",
-  },
-  {
-    url: "https://github.com/mhyfritz/astro-landing-page",
-    description: "View source on GitHub",
-    icon: "fa-brands:github-alt",
-  },
-  {
-    url: "https://astro.build/chat",
-    description: "Astro on Discord",
-    icon: "fa-brands:discord",
-  },
-  {
-    url: "https://twitter.com/astrodotbuild",
-    description: "Astro on Twitter",
-    icon: "fa-brands:twitter",
-  },
+ 
+// 👇 Cambiá las URLs por las tuyas
+const links = [
+  { url: "mailto:tomasmurat01@gmail.com", label: "Email", icon: "mdi:email" },
+  { url: "www.linkedin.com/in/murat-tomas", label: "LinkedIn", icon: "mdi:linkedin" },
+  { url: "https://github.com/tomimurat", label: "GitHub", icon: "fa-brands:github-alt" },
 ];
 ---
-
-<footer class="relative flex h-64 items-center justify-center">
-  <div class="absolute inset-0 overflow-hidden opacity-40">
-    <HeroImage />
-  </div>
-  <ul class="relative grid grid-cols-2 gap-4 sm:grid-cols-4">
+ 
+<footer id="contacto" class="reveal contacto">
+  <h2 class="title">
+    <span data-lang-es>¿Trabajamos juntos?</span>
+    <span data-lang-en>Let's work together</span>
+  </h2>
+  <p class="sub">
+    <span data-lang-es>Estoy abierto a proyectos freelance y colaboraciones.</span>
+    <span data-lang-en>Open to freelance projects and collaborations.</span>
+  </p>
+ 
+  <ul class="socials">
     {
       links.map((link) => (
         <li>
-          <a
-            class="flex size-16 items-center justify-center rounded-full border-2 border-current p-4"
-            href={link.url}
-          >
-            <span class="sr-only">{link.description}</span>
-            <Icon class="size-full" name={link.icon} />
+          <a class="social" href={link.url} target="_blank" rel="noopener" aria-label={link.label}>
+            <Icon class="size-7" name={link.icon} />
           </a>
         </li>
       ))
     }
   </ul>
+ 
+  <p class="copy">© <span id="footer-year"></span> Tomás Murat</p>
 </footer>
+ 
+<style>
+  .contacto {
+    scroll-margin-top: 6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    padding: 110px 24px 80px;
+  }
+  .title {
+    font-family: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 6vw, 60px);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--color-text);
+  }
+  .sub { color: var(--color-text-offset); font-size: 17px; max-width: 460px; }
+  .socials {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+    padding: 0;
+    margin: 14px 0 6px;
+  }
+  .social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .social:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    transform: translateY(-3px);
+  }
+  .copy {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 13px;
+    color: var(--color-text-offset);
+    margin-top: 10px;
+  }
+</style>
+ 
+<script>
+  const y = document.getElementById("footer-year");
+  if (y) y.textContent = String(new Date().getFullYear());
+</script>

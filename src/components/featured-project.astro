@@ -1,0 +1,199 @@
+---
+// Proyecto destacado: el ERP del supermercado.
+
+---
+ 
+<section id="proyectos" class="reveal featured">
+  <div class="featured-grid">
+    <!-- Columna texto -->
+    <div class="col-text">
+      <div class="eyebrow">
+        // <span data-lang-es>Proyecto destacado</span><span data-lang-en>Featured project</span>
+        <span class="badge">
+          <span data-lang-es>En producción</span><span data-lang-en>In production</span>
+        </span>
+      </div>
+ 
+      <h2 class="title">
+        <span data-lang-es>ERP &amp; POS para supermercado</span>
+        <span data-lang-en>ERP &amp; POS for a supermarket</span>
+      </h2>
+ 
+      <p class="desc">
+        <span data-lang-es>
+          Mi primer proyecto con un cliente real, hoy en producción. Un sistema
+          de gestión completo, hecho a medida para cubrir toda la operación
+          diaria de un supermercado: desde el mostrador hasta el cierre de caja.
+        </span>
+        <span data-lang-en>
+          My first project with a real client, now in production. A complete
+          management system, custom-built to cover a supermarket's entire daily
+          operation: from the counter to the cash close.
+        </span>
+      </p>
+ 
+      <ul class="features">
+        <li><span data-lang-es>Terminal de ventas con lectura de código de barras</span><span data-lang-en>Sales terminal with barcode scanning</span></li>
+        <li><span data-lang-es>Control de stock y artículos</span><span data-lang-en>Stock &amp; product control</span></li>
+        <li><span data-lang-es>Ingreso de mercadería y libro de compras</span><span data-lang-en>Goods receiving &amp; purchase ledger</span></li>
+        <li><span data-lang-es>Libro de ventas y dashboard general</span><span data-lang-en>Sales ledger &amp; general dashboard</span></li>
+        <li><span data-lang-es>Control y auditoría de cajas</span><span data-lang-en>Cash register control &amp; auditing</span></li>
+        <li><span data-lang-es>Generador de etiquetas y precios</span><span data-lang-en>Label &amp; price generator</span></li>
+        <li><span data-lang-es>Gestión de clientes y proveedores</span><span data-lang-en>Customer &amp; supplier management</span></li>
+        <li><span data-lang-es>Roles de usuario (admin / cajero)</span><span data-lang-en>User roles (admin / cashier)</span></li>
+      </ul>
+ 
+      <div class="stats">
+        <div class="stat"><span class="num">8+</span><span class="cap"><span data-lang-es>módulos</span><span data-lang-en>modules</span></span></div>
+        <div class="stat"><span class="num">100%</span><span class="cap"><span data-lang-es>digital</span><span data-lang-en>paperless</span></span></div>
+        <div class="stat"><span class="num">Live</span><span class="cap"><span data-lang-es>en producción</span><span data-lang-en>in production</span></span></div>
+      </div>
+ 
+    </div>
+ 
+    <!-- Columna imagen con marco de navegador -->
+    <div class="col-img">
+      <div class="browser">
+        <div class="bar">
+          <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+          <span class="url">erp-supermercado.vercel.app</span>
+        </div>
+        <img src="/erp-pos.png" alt="Terminal de ventas del ERP" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<style>
+  .featured {
+    max-width: 1140px;
+    margin: 0 auto;
+    scroll-margin-top: 6rem;
+  }
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 56px;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .featured-grid { grid-template-columns: 1fr; gap: 36px; }
+  }
+ 
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--color-secondary);
+    margin-bottom: 18px;
+  }
+  .badge {
+    font-size: 11px;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: 100px;
+    padding: 3px 10px;
+  }
+ 
+  .title {
+    font-family: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 4.5vw, 44px);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--color-text);
+    margin-bottom: 18px;
+  }
+  .desc {
+    color: var(--color-text-offset);
+    font-size: 16.5px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+ 
+  .features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 26px;
+  }
+  @media (max-width: 520px) { .features { grid-template-columns: 1fr; } }
+  .features li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 14.5px;
+    color: var(--color-text);
+    line-height: 1.4;
+  }
+  .features li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+    font-family: ui-monospace, monospace;
+  }
+ 
+  .stats {
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+    padding: 22px 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 28px;
+  }
+  .stat { display: flex; flex-direction: column; }
+  .stat .num {
+    font-family: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--color-primary);
+    letter-spacing: -0.02em;
+  }
+  .stat .cap { font-size: 13px; color: var(--color-text-offset); }
+ 
+  .btn-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--color-primary);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 13px 24px;
+    border-radius: 100px;
+    transition: transform 0.2s ease;
+  }
+  .btn-live:hover { transform: translateY(-2px); color: #fff; }
+ 
+  /* marco de navegador */
+  .browser {
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--color-background-offset);
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--color-border);
+    background: rgba(0, 0, 0, 0.25);
+  }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .bar .url {
+    margin-left: 12px;
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 12px;
+    color: var(--color-text-offset);
+  }
+  .browser img { display: block; width: 100%; height: auto; }
+</style>

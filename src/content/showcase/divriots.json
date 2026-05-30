@@ -1,6 +1,6 @@
 {
-  "title": "Intelligent Invoice Reader",
-  "description": "Reads invoices and transforms them into organized Excel spreadsheets.",
+  "title": "RecepcionAr",
+  "description": "B2B warehouse receiving app with offline barcode scanning and cloud synchronization.",
   "image": "/src/content/showcase/_images/ocr.png",
   "url": "https://divriots.com/",
   "featured": 3

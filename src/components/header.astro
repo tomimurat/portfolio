@@ -1,43 +1,46 @@
 ---
 import { Icon } from "astro-icon/components";
-import ThemeSwitcher from "~/components/theme-switcher.astro";
-import type { NavItem } from "~/types";
-
-const navItems: Array<NavItem> = [
-  { title: "Projects", url: "#features" },
-  { title: "Info", url: "#compatibility" },
-  { title: "About Me", url: "#showcase" },
+ 
+// Nav bilingüe + anchors apuntando a NUESTRAS secciones
+const navItems = [
+  { es: "Sobre mí", en: "About", url: "#intro" },
+  { es: "Lo que hago", en: "Work", url: "#features" },
+  { es: "Proyectos", en: "Projects", url: "#proyectos" },
+  { es: "Contacto", en: "Contact", url: "#contacto" },
 ];
 ---
-
+ 
 <header
   id="page-header"
   class="absolute bottom-0 z-20 flex w-full items-center justify-between border-b border-transparent px-8 py-4 text-white"
   style="overflow: visible !important;"
 >
-  <a id="constellation-trigger" class="flex items-center gap-3 cursor-pointer group no-theme relative" href="#" 
+  <a id="constellation-trigger" class="flex items-center gap-3 cursor-pointer group no-theme relative" href="#"
    style="text-decoration: none; width: 200px; height: 80px; margin-left: 30px">
-  
-  <h1 class="text-5xl font-bold futurista absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style="opacity: 0; z-index: 10; white-space: nowrap; pointer-events: none;">TuNuevaPalabra</h1>
-  
+ 
+  <h1 class="text-5xl font-bold futurista absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style="opacity: 0; z-index: 10; white-space: nowrap; pointer-events: none;">Tomás Murat</h1>
+ 
   <canvas id="constellation-canvas" width="250" height="80" style="position: absolute; top: 0; left: 0; pointer-events: none; z-index: 20;"></canvas>
 </a>
-
+ 
   <div>
     <div class="flex items-center gap-6">
       <nav class="hidden sm:block">
         <ul class="flex items-center gap-6">
-          {navItems.map(({ title, url }) => (
-              <li><a class="text-sm" href={url}>{title}</a></li>
+          {navItems.map(({ es, en, url }) => (
+              <li>
+                <a class="text-sm" href={url}>
+                  <span data-lang-es>{es}</span><span data-lang-en>{en}</span>
+                </a>
+              </li>
           ))}
         </ul>
       </nav>
       <button id="open-nav-button" type="button" class="btn sm:hidden" aria-label="Navigation">
         <Icon name="mdi:menu" class="size-8" />
       </button>
-      <ThemeSwitcher />
     </div>
-    
+ 
     <div id="menu-modal" class="modal hidden" aria-hidden="true">
         <div class="fixed inset-0 bg-default px-8 py-4 text-default">
             <div class="space-y-4" role="dialog" aria-modal="true">
@@ -46,13 +49,14 @@ const navItems: Array<NavItem> = [
                   <Icon name="mdi:close" class="size-8" />
                 </button>
               </header>
-              <div class="flex justify-center">
-                 <h2 class="text-2xl font-bold"></h2>
-              </div>
               <nav>
                 <ul class="flex flex-col">
-                  {navItems.map(({ title, url }) => (
-                      <li><a class="block py-4 text-center text-xl" href={url}>{title}</a></li>
+                  {navItems.map(({ es, en, url }) => (
+                      <li>
+                        <a class="block py-4 text-center text-xl" href={url}>
+                          <span data-lang-es>{es}</span><span data-lang-en>{en}</span>
+                        </a>
+                      </li>
                   ))}
                 </ul>
               </nav>
@@ -61,75 +65,75 @@ const navItems: Array<NavItem> = [
     </div>
   </div>
 </header>
-
+ 
 <style is:global>
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
-
-  /* BLOQUEO DE TEMA */
+ 
   .no-theme, .no-theme:hover {
     transition: none !important;
   }
-
+ 
   .futurista {
     font-family: 'Orbitron', sans-serif;
-    /* Importante: Usamos el peso 700 (bold) para que haya más área para los puntos */
-    font-weight: 700; 
+    font-weight: 700;
     letter-spacing: 1px;
   }
 </style>
-
+ 
 <script>
   // @ts-nocheck
-  
+ 
   function initConstellation() {
     const canvas = document.getElementById('constellation-canvas');
     const trigger = document.getElementById('constellation-trigger');
     if (!canvas || !trigger) return;
-
+ 
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
+ 
+    // Supersampling: dibujamos al doble (o triple) de resolución y lo mostramos
+    // al tamaño visual original -> queda nítido en pantallas de alta densidad.
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const scale = Math.max(2, dpr); // mínimo 2x aunque la pantalla no sea retina
+    const cssW = 250, cssH = 80;
+    canvas.style.width = cssW + 'px';
+    canvas.style.height = cssH + 'px';
+    canvas.width = Math.round(cssW * scale);
+    canvas.height = Math.round(cssH * scale);
+ 
     const cw = canvas.width;
     const ch = canvas.height;
-
+ 
     let particles = [];
     let isHovering = false;
-    let mouse = { x: null, y: null, radius: 40 }; 
-
-    // --- PASO 1: MUESTREO DEL TEXTO ---
+    let mouse = { x: null, y: null, radius: 40 * scale };
+ 
     ctx.fillStyle = 'white';
-    
-    // 1. CAMBIO AQUÍ: Agregamos espaciado entre letras (ajusta el número "10px" a tu gusto)
-    ctx.letterSpacing = "5px"; 
-    
-    // Recuerda que si agrandaste la letra a text-5xl, usa aprox 48px aquí
-    ctx.font = 'bold 28px Orbitron'; 
+    ctx.letterSpacing = (5 * scale) + "px";
+    ctx.font = `bold ${28 * scale}px Orbitron`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('TomasMurat', cw / 2, ch / 2);
-
+ 
     const textCoordinates = ctx.getImageData(0, 0, cw, ch);
-    ctx.clearRect(0, 0, cw, ch); 
-
-    // --- PASO 2: CLASE PARTÍCULA ---
+    ctx.clearRect(0, 0, cw, ch);
+ 
     class Particle {
       constructor(x, y) {
         this.x = x;
         this.y = y;
         this.baseX = this.x;
         this.baseY = this.y;
-        this.size = Math.random() * 1.2 + 0.5;
-        this.density = (Math.random() * 10) + 2;
-        this.brightness = 0.3; 
+        this.size = (Math.random() * 1.2 + 0.6) * scale;
+        this.density = ((Math.random() * 10) + 2) * scale;
+        this.brightness = 0.6;
       }
-
       draw() {
-        // Las estrellas ya eran blancas, las dejamos así
         ctx.fillStyle = `rgba(255, 255, 255, ${this.brightness})`;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.closePath();
         ctx.fill();
       }
-
       update() {
         if (isHovering && mouse.x != null) {
           let dx = mouse.x - this.x;
@@ -140,51 +144,36 @@ const navItems: Array<NavItem> = [
           let force = (mouse.radius - distance) / mouse.radius;
           let directionX = forceDirectionX * force * this.density;
           let directionY = forceDirectionY * force * this.density;
-
           if (distance < mouse.radius) {
             this.x += directionX * 0.5;
             this.y += directionY * 0.5;
-            this.brightness = 1; 
+            this.brightness = 1;
           } else {
             if (this.x !== this.baseX) { let dx = this.x - this.baseX; this.x -= dx/10; }
             if (this.y !== this.baseY) { let dy = this.y - this.baseY; this.y -= dy/10; }
-            this.brightness = 0.5; 
+            this.brightness = 0.8;
           }
         } else {
           if (this.x !== this.baseX) { let dx = this.x - this.baseX; this.x -= dx/10; }
           if (this.y !== this.baseY) { let dy = this.y - this.baseY; this.y -= dy/10; }
-          this.brightness = 0.3; 
+          this.brightness = 0.6;
         }
         this.draw();
       }
     }
-
-    // --- PASO 3: CREACIÓN DE PUNTOS (VERSIÓN RECTA Y DEFINIDA) ---
+ 
     function initParticles() {
       particles = [];
-      
-      // CAMBIO 1: Bajamos el salto de 4 a 3 para tener mayor definición en los bordes
-      const gap = 4; 
-
+      const gap = Math.round(4 * scale);
       for (let y = 0, y2 = textCoordinates.height; y < y2; y += gap) {
         for (let x = 0, x2 = textCoordinates.width; x < x2; x += gap) {
-          
-          // Verificamos si hay píxel
           if (textCoordinates.data[(y * 4 * textCoordinates.width) + (x * 4) + 3] > 128) {
-            let positionX = x;
-            let positionY = y;
-            
-            // CAMBIO 2: ¡Quitamos el Math.random()!
-            // Antes: new Particle(positionX + (Math.random()*2-1), positionY + (Math.random()*2-1))
-            // Ahora: new Particle(positionX, positionY)
-            // Esto fuerza a los puntos a quedarse quietos y alineados.
-            particles.push(new Particle(positionX, positionY));
+            particles.push(new Particle(x, y));
           }
         }
       }
     }
-
-    // --- PASO 4: LÓGICA DE CONEXIÓN (LINEAS) ---
+ 
     function connect() {
       let opacityValue = 1;
       for (let a = 0; a < particles.length; a++) {
@@ -192,15 +181,11 @@ const navItems: Array<NavItem> = [
           let dx = particles[a].x - particles[b].x;
           let dy = particles[a].y - particles[b].y;
           let distance = Math.sqrt(dx * dx + dy * dy);
-          let maxDistance = 18; 
-
+          let maxDistance = 18 * scale;
           if (distance < maxDistance) {
             opacityValue = 1 - (distance / maxDistance);
-            
-            // 2. CAMBIO AQUÍ: Cambiamos '0, 255, 255' (Cian) por '255, 255, 255' (Blanco)
-            ctx.strokeStyle = 'rgba(255, 255, 255,' + opacityValue * (isHovering ? 0.8 : 0.3) + ')';
-            
-            ctx.lineWidth = 0.5;
+            ctx.strokeStyle = 'rgba(255, 255, 255,' + opacityValue * (isHovering ? 0.9 : 0.5) + ')';
+            ctx.lineWidth = 0.5 * scale;
             ctx.beginPath();
             ctx.moveTo(particles[a].x, particles[a].y);
             ctx.lineTo(particles[b].x, particles[b].y);
@@ -209,37 +194,67 @@ const navItems: Array<NavItem> = [
         }
       }
     }
-
+ 
+    let rafId = null;
+    let coolDown = 0; // frames restantes de animación tras dejar de hover
+ 
+    // Dibuja un frame estático (palabra en reposo). Costo: una sola vez.
+    function drawStatic() {
+      ctx.clearRect(0, 0, cw, ch);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].brightness = 0.6;
+        particles[i].draw();
+      }
+      connect();
+    }
+ 
     function animate() {
       ctx.clearRect(0, 0, cw, ch);
       for (let i = 0; i < particles.length; i++) {
         particles[i].update();
       }
       connect();
-      requestAnimationFrame(animate);
+ 
+      if (isHovering) coolDown = 90;        // mientras haya hover, seguimos
+      if (coolDown > 0) {
+        coolDown--;
+        rafId = requestAnimationFrame(animate);
+      } else {
+        // las partículas ya volvieron a su lugar: paramos y dejamos estático
+        rafId = null;
+        drawStatic();
+      }
     }
-
-    trigger.addEventListener('mouseenter', () => isHovering = true);
+ 
+    function startLoop() {
+      if (rafId == null) {
+        coolDown = 90;
+        rafId = requestAnimationFrame(animate);
+      }
+    }
+ 
+    trigger.addEventListener('mouseenter', () => { isHovering = true; startLoop(); });
     trigger.addEventListener('mouseleave', () => {
         isHovering = false;
         mouse.x = null; mouse.y = null;
+        // no cortamos de golpe: el loop sigue unos frames hasta que se acomodan
     });
     trigger.addEventListener('mousemove', (e) => {
         const rect = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
+        mouse.x = (e.clientX - rect.left) * (cw / rect.width);
+        mouse.y = (e.clientY - rect.top) * (ch / rect.height);
     });
-
+ 
     document.fonts.ready.then(() => {
         initParticles();
-        animate();
+        drawStatic();   // dibuja la palabra una vez; el loop arranca solo al pasar el mouse
     });
   }
-
+ 
   document.addEventListener('DOMContentLoaded', initConstellation);
   document.addEventListener('astro:page-load', initConstellation);
-
-  // --- SCRIPTS DEL MENÚ ORIGINAL ---
+ 
+  // --- MENÚ MOBILE ---
   import MicroModal from "micromodal";
   const menuModalId = "menu-modal";
   const header = document.querySelector("#page-header");

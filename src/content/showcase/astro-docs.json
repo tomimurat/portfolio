@@ -1,7 +1,7 @@
 {
-  "title": "Inventory Management System",
-  "description": "Streamlines stock taking via barcode scanner, automatically exporting Excel.",
-  "image": "/src/content/showcase/_images/Stock.png",
+  "title": "Relojito",
+  "description": "Relojito revolutionizes the way companies manage employee attendance. Android App",
+  "image": "/src/content/showcase/_images/ID-Verification-KYC.png",
   "url": "https://docs.astro.build/",
   "featured": 2
 }

@@ -1,89 +1,153 @@
 ---
 import { Icon } from "astro-icon/components";
-import ContentSection from "~/components/content-section.astro";
-import type { FeatureItem } from "~/types";
 import { Image } from "astro:assets";
 import blackHoleImage from "~/assets/black-hole.png";
-
-const features: Array<FeatureItem> = [
+ 
+// Cada capacidad con su versión ES / EN
+const features = [
   {
-    title: "Stock Management System with Flexxus ERP Integration",
-    description: "Development of a native Andriod mobile application designed for fast and accurate inventory management.",
     icon: "mdi:barcode",
+    es: {
+      title: "Desarrollo Mobile y Gestión ERP: StockeAr",
+      description:
+        "Desarrollo en Flutter de aplicación para gestión de inventario integrada con Flexxus ERP. Optimización de tiempos en la carga de stock mediante escaneo ágil y sincronización precisa de datos.",
+    },
+    en: {
+      title: "Mobile Development & ERP Integration (StockeAr)",
+      description:
+        "Developed a native-feel Flutter application for high-precision stock management. Integrated seamlessly with Flexxus ERP to streamline inventory tracking through agile barcode scanning and real-time data sync.",
+    },
   },
   {
-    title: "Desktop Tool for Barcode Scanning and Excel Report Generation",
-    description: "Designed for high-volume inventory date capture, processes the scanned information and generates a unified Excel File.",
     icon: "mdi:computer",
+    es: {
+      title: "Sistemas Biométricos: Relojito",
+      description:
+        "Creación de sistema de control de asistencia basado en reconocimiento facial. Implementación de biometría para garantizar la precisión, seguridad y automatización en el registro del personal.",
+    },
+    en: {
+      title: "Biometric Attendance Systems (Relojito)",
+      description:
+        "Architected an attendance tracking solution powered by facial recognition. Implemented advanced biometrics to ensure operational security, prevent time theft, and fully automate staff logs.",
+    },
   },
   {
-    title: "Data Extraction with OCR.Space and Analysis with Gemini",
-    description: "Development of a web application for the automated digitization and analysis of documents.",
     icon: "mdi:receipt-text",
+    es: {
+      title: "Business Intelligence & Dashboards",
+      description:
+        "Diseño de paneles de control y reporte de KPIs para la gestión integral de inventarios en sucursales. Uso de SQL y análisis de datos para asegurar la integridad de la información y mejorar la toma de decisiones.",
+    },
+    en: {
+      title: "Business Intelligence & Data Integrity",
+      description:
+        "Designed comprehensive dashboards and KPI reports for supermarket inventory management. Leveraged SQL and data analysis to secure database integrity and drive informed, data-backed operational decisions.",
+    },
   },
   {
-    title: "Front-end Developtment and High-Performanmce Static Sites",
-    description: "Specializing in the development of professional and optimized websites.",
     icon: "mdi:web",
+    es: {
+      title: "Desarrollo front-end y sitios de alto rendimiento",
+      description: "Sitios profesionales, rápidos y optimizados.",
+    },
+    en: {
+      title: "Front-end development & high-performance sites",
+      description: "Professional, fast and optimized websites.",
+    },
   },
   {
-    title: "Process and Repetitive Task Automation using N8N",
-    description: "design and implementation of workflows using n8n to optimize operational efficiency. I focus on identifying and automating tedious and repetitive tasks.",
     icon: "mdi:workflow",
+    es: {
+      title: "Automatización y Procesamiento de Datos",
+      description:
+        "Creación de flujos con n8n y scripts en Python (integrados con SQLite y Firebase) para la extracción, limpieza de datos y eliminación de tareas manuales repetitivas en la operación diaria.",
+    },
+    en: {
+      title: "Process Automation & Data Pipeline",
+      description:
+        "Built robust automation pipelines using n8n and Python scripts. Integrated with SQLite and Firebase for web scraping, data cleaning, and eliminating repetitive manual overhead in daily IT operations.",
+    },
   },
   {
-    title: "Web Scraping and Data Organization with Python",
-    description: "Web scraping for information gathering from the internet. To navigate, extract, and clean data from various web sources",
     icon: "mdi:pickaxe",
+    es: {
+      title: "Integración de IA y OCR",
+      description: "Desarrollo de aplicaciones web orientadas a la digitalización documental. Implementación de OCR.Space y modelos de IA para analizar y procesar grandes volúmenes de texto automáticamente.",
+    },
+    en: {
+      title: "AI-Driven Document Processing",
+      description: "Developed web applications dedicated to smart document digitalization. Combined OCR.Space with LLM APIs (Gemini) to automate the parsing, extraction, and analysis of large-scale unstructured text.",
+    },
   },
 ];
 ---
-
-<section id="features" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-black breakout">
-  <canvas id="features-starfield" class="absolute inset-0 z-0 w-full h-full opacity-60"></canvas>
-
-  <div id="black-hole-container" 
-       class="absolute pointer-events-none"
-       style="z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); will-change: transform;">
+ 
+<section
+  id="features"
+  class="breakout relative flex min-h-screen items-center justify-center overflow-hidden bg-black"
+>
+  <canvas
+    id="features-starfield"
+    class="absolute inset-0 z-0 h-full w-full opacity-60"></canvas>
+ 
+  <div
+    id="black-hole-container"
+    class="pointer-events-none absolute"
+    style="z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); will-change: transform;"
+  >
     <Image
       src={blackHoleImage}
       alt="Black Hole"
-      class="w-[350px] md:w-[700px] h-auto object-contain opacity-100 mix-blend-screen"
+      class="h-auto w-[350px] object-contain opacity-100 mix-blend-screen md:w-[700px]"
       loading="eager"
     />
   </div>
-
-  <div class="relative z-10 w-full py-24 px-4">
-    <div class="max-w-6xl mx-auto space-y-12">
-        <div class="text-center">
-            <h2 class="gradient-text text-4xl font-extrabold tracking-tight text-white sm:text-5xl mb-6">
-                Personal Projects
-            </h2>
-            <p class="max-w-xl mx-auto text-lg text-offset text-gray-300">
-                Engineering <span class="text-primary font-bold">practical solutions for real-world scenarios</span> across diverse development environments.
-            </p>
-        </div>
-
-        <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map(({ title, description, icon }) => (
-                <li class="flex flex-col items-center gap-4 border border-white/10 bg-black/60 backdrop-blur-md p-8 rounded-2xl hover:border-primary/50 transition-all duration-300 hover:scale-105 group">
-                    <div class="size-16 rounded-full border-2 border-primary/30 p-3 bg-black/50 group-hover:border-primary transition-colors">
-                        <Icon name={icon} class="size-full text-primary" />
-                    </div>
-                    <p class="text-center font-extrabold text-xl text-white">{title}</p>
-                    <p class="text-center text-gray-400 text-sm leading-relaxed">{description}</p>
-                </li>
-            ))}
-        </ul>
+ 
+  <div class="relative z-10 w-full px-4 py-24">
+    <div class="mx-auto max-w-6xl space-y-12">
+      <div class="text-center">
+        <h2
+          class="gradient-text mb-6 text-4xl font-extrabold tracking-tight sm:text-5xl"
+        >
+          <span data-lang-es>Lo que hago</span>
+          <span data-lang-en>What I do</span>
+        </h2>
+        <p class="mx-auto max-w-xl text-lg text-gray-300">
+          <span data-lang-es>
+            Soluciones prácticas para problemas reales, en distintos entornos de
+            desarrollo.
+          </span>
+          <span data-lang-en>
+            Practical solutions for real-world problems across diverse
+            development environments.
+          </span>
+        </p>
+      </div>
+ 
+      <ul class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {
+          features.map((f) => (
+            <li class="group flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-black/60 p-8 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-primary/50">
+              <div class="size-16 rounded-full border-2 border-primary/30 bg-black/50 p-3 transition-colors group-hover:border-primary">
+                <Icon name={f.icon} class="size-full text-primary" />
+              </div>
+              <p class="text-center text-xl font-extrabold text-white">
+                <span data-lang-es>{f.es.title}</span>
+                <span data-lang-en>{f.en.title}</span>
+              </p>
+              <p class="text-center text-sm leading-relaxed text-gray-400">
+                <span data-lang-es>{f.es.description}</span>
+                <span data-lang-en>{f.en.description}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
-
 </section>
-
+ 
 <style>
-  /* ... tus otros estilos ... */
-
-  /* Esta clase fuerza a la sección a salirse de cualquier margen padre */
   .breakout {
     width: 100vw;
     position: relative;
@@ -92,105 +156,90 @@ const features: Array<FeatureItem> = [
     margin-left: -50vw;
     margin-right: -50vw;
   }
-
-  /* Aseguramos que el starfield ocupe todo ese nuevo espacio */
   :global(#features-starfield) {
     width: 100% !important;
     height: 100% !important;
   }
 </style>
+ 
 <script>
-  // 1. STARFIELD SIMPLIFICADO Y ROBUSTO
+  // Guardas para no inicializar dos veces (DOMContentLoaded + astro:page-load)
+  let starsStarted = false;
+  let parallaxStarted = false;
+ 
   function initStars() {
-    const canvas = document.getElementById('features-starfield');
-    const section = document.getElementById('features');
+    if (starsStarted) return;
+    const canvas = document.getElementById("features-starfield") as HTMLCanvasElement | null;
+    const section = document.getElementById("features");
     if (!canvas || !section) return;
-
-    const ctx = canvas.getContext('2d');
-    let width, height;
-    const stars = [];
-    const numStars = 400; // Cantidad de estrellas
-
-    // Ajustar tamaño
+    starsStarted = true;
+ 
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    let width = 0, height = 0;
+    const stars: { x: number; y: number; z: number; o: number }[] = [];
+    const numStars = 400;
+ 
     const resize = () => {
       width = canvas.width = section.clientWidth;
       height = canvas.height = section.clientHeight;
     };
-    window.addEventListener('resize', resize);
+    window.addEventListener("resize", resize);
     resize();
-
-    // Crear estrellas
+ 
     for (let i = 0; i < numStars; i++) {
       stars.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        z: Math.random() * 2, // Profundidad/Velocidad
-        o: Math.random(),     // Opacidad
+        z: Math.random() * 2,
+        o: Math.random(),
       });
     }
-
-    // Animación
+ 
     function animate() {
-      ctx.fillStyle = 'black';
-      ctx.fillRect(0, 0, width, height); // Fondo negro con estela
-
-      stars.forEach(star => {
-        // Mover estrella (efecto warp hacia el centro o simple flujo)
-        // Haremos un flujo simple hacia abajo para dar sensación de caída espacial
-        star.y += star.z * 0.5; 
-        
-        // Resetear si sale de pantalla
+      if (!ctx) return;
+      ctx.fillStyle = "black";
+      ctx.fillRect(0, 0, width, height);
+      stars.forEach((star) => {
+        star.y += star.z * 0.5;
         if (star.y > height) {
-            star.y = 0;
-            star.x = Math.random() * width;
+          star.y = 0;
+          star.x = Math.random() * width;
         }
-
-        // Dibujar
         ctx.fillStyle = `rgba(255, 255, 255, ${star.o})`;
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.z * 0.8, 0, Math.PI * 2);
         ctx.fill();
       });
-
       requestAnimationFrame(animate);
     }
     animate();
   }
-
-  // 2. PARALLAX INTELIGENTE (Relativo a la sección)
+ 
   function initParallax() {
-    const hole = document.getElementById('black-hole-container');
-    const section = document.getElementById('features');
+    if (parallaxStarted) return;
+    const hole = document.getElementById("black-hole-container");
+    const section = document.getElementById("features");
     if (!hole || !section) return;
-
+    parallaxStarted = true;
+ 
     const updatePosition = () => {
-        const rect = section.getBoundingClientRect();
-        const viewHeight = window.innerHeight;
-
-        // Verificamos si la sección está visible en pantalla
-        if (rect.top < viewHeight && rect.bottom > 0) {
-            // Calculamos cuánto hemos scrolleado dentro de la sección
-            // speed negativo = se mueve opuesto al scroll
-            const speed = -0.70; 
-            const yOffset = (rect.top - viewHeight / 2) * speed;
-            
-            // Aplicamos transform manteniendo el centrado
-            hole.style.transform = `translate(-50%, calc(-150% + ${yOffset}px))`;
-        }
+      const rect = section.getBoundingClientRect();
+      const viewHeight = window.innerHeight;
+      if (rect.top < viewHeight && rect.bottom > 0) {
+        const speed = -0.7;
+        const yOffset = (rect.top - viewHeight / 2) * speed;
+        hole.style.transform = `translate(-50%, calc(-150% + ${yOffset}px))`;
+      }
     };
-
-    window.addEventListener('scroll', updatePosition);
-    updatePosition(); // Inicializar posición
+    window.addEventListener("scroll", updatePosition);
+    updatePosition();
   }
-
-  // EJECUCIÓN
-  // Usamos 'astro:page-load' para compatibilidad con ViewTransitions, o DOMContentLoaded
-  document.addEventListener('astro:page-load', () => {
+ 
+  function start() {
     initStars();
     initParallax();
-  });
-  document.addEventListener('DOMContentLoaded', () => {
-    initStars();
-    initParallax();
-  });
+  }
+  document.addEventListener("astro:page-load", start);
+  document.addEventListener("DOMContentLoaded", start);
 </script>

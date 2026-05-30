@@ -1,15 +1,29 @@
 @import "tailwindcss";
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
 /* Tus otros estilos aquí debajo */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ... después de esto puede ir tu código con los @apply *//* TODO: consider creating <Button> and <GradientText> components */
+/* Links y botones */
 a,
 .btn {
-  @apply transition-colors duration-200;
-  @apply hover:text-secondary;
-  @apply focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:ring-offset-transparent;
+  transition: color 0.2s ease;
+}
+a:hover,
+.btn:hover {
+  color: var(--color-secondary);
+}
+a:focus-visible,
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-secondary);
+  border-radius: 4px;
 }
 
 .gradient-text {
@@ -44,4 +58,18 @@ a,
   width: 95%; 
   margin-left: auto;
   margin-right: auto;
+}
+
+html[data-lang="es"] [data-lang-en] { display: none; }
+html[data-lang="en"] [data-lang-es] { display: none; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
