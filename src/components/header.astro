@@ -15,13 +15,6 @@ const navItems = [
   class="absolute bottom-0 z-20 flex w-full items-center justify-between border-b border-transparent px-8 py-4 text-white"
   style="overflow: visible !important;"
 >
-  <a id="constellation-trigger" class="flex items-center gap-3 cursor-pointer group no-theme relative" href="#"
-   style="text-decoration: none; width: 200px; height: 80px; margin-left: 30px">
- 
-  <h1 class="text-5xl font-bold futurista absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style="opacity: 0; z-index: 10; white-space: nowrap; pointer-events: none;">Tomás Murat</h1>
- 
-  <canvas id="constellation-canvas" width="250" height="80" style="position: absolute; top: 0; left: 0; pointer-events: none; z-index: 20;"></canvas>
-</a>
  
   <div>
     <div class="flex items-center gap-6">
@@ -69,190 +62,24 @@ const navItems = [
 <style is:global>
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
  
-  .no-theme, .no-theme:hover {
-    transition: none !important;
-  }
- 
   .futurista {
     font-family: 'Orbitron', sans-serif;
     font-weight: 700;
     letter-spacing: 1px;
   }
+ 
+  .logo-name {
+    font-size: 1.35rem;
+    color: #fff;
+    transition: color 0.2s ease;
+  }
+  .logo-name:hover {
+    color: var(--color-secondary);
+  }
 </style>
  
 <script>
   // @ts-nocheck
- 
-  function initConstellation() {
-    const canvas = document.getElementById('constellation-canvas');
-    const trigger = document.getElementById('constellation-trigger');
-    if (!canvas || !trigger) return;
- 
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
- 
-    // Supersampling: dibujamos al doble (o triple) de resolución y lo mostramos
-    // al tamaño visual original -> queda nítido en pantallas de alta densidad.
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const scale = Math.max(2, dpr); // mínimo 2x aunque la pantalla no sea retina
-    const cssW = 250, cssH = 80;
-    canvas.style.width = cssW + 'px';
-    canvas.style.height = cssH + 'px';
-    canvas.width = Math.round(cssW * scale);
-    canvas.height = Math.round(cssH * scale);
- 
-    const cw = canvas.width;
-    const ch = canvas.height;
- 
-    let particles = [];
-    let isHovering = false;
-    let mouse = { x: null, y: null, radius: 40 * scale };
- 
-    ctx.fillStyle = 'white';
-    ctx.letterSpacing = (5 * scale) + "px";
-    ctx.font = `bold ${28 * scale}px Orbitron`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('TomasMurat', cw / 2, ch / 2);
- 
-    const textCoordinates = ctx.getImageData(0, 0, cw, ch);
-    ctx.clearRect(0, 0, cw, ch);
- 
-    class Particle {
-      constructor(x, y) {
-        this.x = x;
-        this.y = y;
-        this.baseX = this.x;
-        this.baseY = this.y;
-        this.size = (Math.random() * 1.2 + 0.6) * scale;
-        this.density = ((Math.random() * 10) + 2) * scale;
-        this.brightness = 0.6;
-      }
-      draw() {
-        ctx.fillStyle = `rgba(255, 255, 255, ${this.brightness})`;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.closePath();
-        ctx.fill();
-      }
-      update() {
-        if (isHovering && mouse.x != null) {
-          let dx = mouse.x - this.x;
-          let dy = mouse.y - this.y;
-          let distance = Math.sqrt(dx * dx + dy * dy);
-          let forceDirectionX = dx / distance;
-          let forceDirectionY = dy / distance;
-          let force = (mouse.radius - distance) / mouse.radius;
-          let directionX = forceDirectionX * force * this.density;
-          let directionY = forceDirectionY * force * this.density;
-          if (distance < mouse.radius) {
-            this.x += directionX * 0.5;
-            this.y += directionY * 0.5;
-            this.brightness = 1;
-          } else {
-            if (this.x !== this.baseX) { let dx = this.x - this.baseX; this.x -= dx/10; }
-            if (this.y !== this.baseY) { let dy = this.y - this.baseY; this.y -= dy/10; }
-            this.brightness = 0.8;
-          }
-        } else {
-          if (this.x !== this.baseX) { let dx = this.x - this.baseX; this.x -= dx/10; }
-          if (this.y !== this.baseY) { let dy = this.y - this.baseY; this.y -= dy/10; }
-          this.brightness = 0.6;
-        }
-        this.draw();
-      }
-    }
- 
-    function initParticles() {
-      particles = [];
-      const gap = Math.round(4 * scale);
-      for (let y = 0, y2 = textCoordinates.height; y < y2; y += gap) {
-        for (let x = 0, x2 = textCoordinates.width; x < x2; x += gap) {
-          if (textCoordinates.data[(y * 4 * textCoordinates.width) + (x * 4) + 3] > 128) {
-            particles.push(new Particle(x, y));
-          }
-        }
-      }
-    }
- 
-    function connect() {
-      let opacityValue = 1;
-      for (let a = 0; a < particles.length; a++) {
-        for (let b = a; b < particles.length; b++) {
-          let dx = particles[a].x - particles[b].x;
-          let dy = particles[a].y - particles[b].y;
-          let distance = Math.sqrt(dx * dx + dy * dy);
-          let maxDistance = 18 * scale;
-          if (distance < maxDistance) {
-            opacityValue = 1 - (distance / maxDistance);
-            ctx.strokeStyle = 'rgba(255, 255, 255,' + opacityValue * (isHovering ? 0.9 : 0.5) + ')';
-            ctx.lineWidth = 0.5 * scale;
-            ctx.beginPath();
-            ctx.moveTo(particles[a].x, particles[a].y);
-            ctx.lineTo(particles[b].x, particles[b].y);
-            ctx.stroke();
-          }
-        }
-      }
-    }
- 
-    let rafId = null;
-    let coolDown = 0; // frames restantes de animación tras dejar de hover
- 
-    // Dibuja un frame estático (palabra en reposo). Costo: una sola vez.
-    function drawStatic() {
-      ctx.clearRect(0, 0, cw, ch);
-      for (let i = 0; i < particles.length; i++) {
-        particles[i].brightness = 0.6;
-        particles[i].draw();
-      }
-      connect();
-    }
- 
-    function animate() {
-      ctx.clearRect(0, 0, cw, ch);
-      for (let i = 0; i < particles.length; i++) {
-        particles[i].update();
-      }
-      connect();
- 
-      if (isHovering) coolDown = 90;        // mientras haya hover, seguimos
-      if (coolDown > 0) {
-        coolDown--;
-        rafId = requestAnimationFrame(animate);
-      } else {
-        // las partículas ya volvieron a su lugar: paramos y dejamos estático
-        rafId = null;
-        drawStatic();
-      }
-    }
- 
-    function startLoop() {
-      if (rafId == null) {
-        coolDown = 90;
-        rafId = requestAnimationFrame(animate);
-      }
-    }
- 
-    trigger.addEventListener('mouseenter', () => { isHovering = true; startLoop(); });
-    trigger.addEventListener('mouseleave', () => {
-        isHovering = false;
-        mouse.x = null; mouse.y = null;
-        // no cortamos de golpe: el loop sigue unos frames hasta que se acomodan
-    });
-    trigger.addEventListener('mousemove', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = (e.clientX - rect.left) * (cw / rect.width);
-        mouse.y = (e.clientY - rect.top) * (ch / rect.height);
-    });
- 
-    document.fonts.ready.then(() => {
-        initParticles();
-        drawStatic();   // dibuja la palabra una vez; el loop arranca solo al pasar el mouse
-    });
-  }
- 
-  document.addEventListener('DOMContentLoaded', initConstellation);
-  document.addEventListener('astro:page-load', initConstellation);
  
   // --- MENÚ MOBILE ---
   import MicroModal from "micromodal";
